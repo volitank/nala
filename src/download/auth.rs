@@ -1,5 +1,5 @@
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use reqwest::{Client, RequestBuilder, Url};
@@ -32,10 +32,7 @@ impl AuthConf {
 			let mut part_paths: Vec<_> = entries
 				.flatten()
 				.map(|entry| entry.path())
-				.filter(|path| {
-					path.extension()
-						.is_some_and(|extension| extension == "conf")
-				})
+				.filter(|path| is_valid_part_file(path))
 				.collect();
 			part_paths.sort();
 			paths.extend(part_paths);
@@ -80,6 +77,30 @@ impl AuthConf {
 
 		None
 	}
+}
+
+fn is_valid_part_file(path: &Path) -> bool {
+	if !path.is_file() {
+		return false;
+	}
+
+	let Some(file_name) = path.file_name().and_then(|name| name.to_str()) else {
+		return false;
+	};
+
+	if file_name.is_empty()
+		|| file_name.starts_with('.')
+		|| file_name.ends_with('~')
+		|| file_name.ends_with(".disabled")
+		|| file_name.contains(".dpkg-")
+	{
+		return false;
+	}
+
+	file_name
+		.as_bytes()
+		.iter()
+		.all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.'))
 }
 
 impl AuthEntry {
@@ -155,14 +176,30 @@ fn parse(contents: &str) -> Vec<AuthEntry> {
 
 #[cfg(test)]
 mod tests {
+	use std::time::{SystemTime, UNIX_EPOCH};
+
 	use super::*;
+
+	fn temp_test_dir() -> PathBuf {
+		let nanos = SystemTime::now()
+			.duration_since(UNIX_EPOCH)
+			.unwrap()
+			.as_nanos();
+		let dir = std::env::temp_dir().join(format!(
+			"nala_auth_test_{}_{nanos}",
+			std::process::id()
+		));
+		fs::create_dir_all(&dir).unwrap();
+		dir
+	}
 
 	#[test]
 	fn matches_apt_auth_entries() {
 		let auth = AuthConf(Arc::from([parse(
 			"machine example.net login secure password all-ports\n\
 			 machine https://example.org/private login path password secret\n\
-			 machine http://example.org:8080/public login plain password explicit",
+			 machine http://example.org:8080/public login plain password explicit\n\
+			 machine esm.ubuntu.com/apps/ubuntu/ login bearer password tok123",
 		)]));
 
 		for (url, expected) in [
@@ -177,6 +214,10 @@ mod tests {
 				"http://example.org:8080/public/pkg",
 				Some(("plain", "explicit")),
 			),
+			(
+				"https://esm.ubuntu.com/apps/ubuntu/pool/main/f/foo.deb",
+				Some(("bearer", "tok123")),
+			),
 		] {
 			assert_eq!(auth.credentials(&Url::parse(url).unwrap()), expected);
 		}
@@ -189,5 +230,34 @@ mod tests {
 			request.headers()["authorization"],
 			"Basic c2VjdXJlOmFsbC1wb3J0cw=="
 		);
+	}
+
+	#[test]
+	fn valid_part_file_rules() {
+		let dir = temp_test_dir();
+
+		for name in ["90ubuntu-advantage", "custom.conf", "10_local-auth"] {
+			let p = dir.join(name);
+			fs::write(&p, "").unwrap();
+			assert!(is_valid_part_file(&p), "expected valid: {name}");
+		}
+
+		for name in [
+			".hidden",
+			"backup~",
+			"disabled.disabled",
+			"file.dpkg-old",
+			"bad space",
+		] {
+			let p = dir.join(name);
+			fs::write(&p, "").unwrap();
+			assert!(!is_valid_part_file(&p), "expected invalid: {name}");
+		}
+
+		let subdir = dir.join("subdir");
+		fs::create_dir(&subdir).unwrap();
+		assert!(!is_valid_part_file(&subdir));
+
+		let _ = fs::remove_dir_all(dir);
 	}
 }
