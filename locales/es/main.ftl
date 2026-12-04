@@ -596,3 +596,9 @@ upgrade-reason-upgrade = actualización
 upgrade-reason-auto-remove = eliminación automática
 
 upgrade-config-missing = ¡No hay árbol de configuración!
+
+build-dep-source-missing = No se encuentra el paquete fuente { $package }. Compruebe que los repositorios deb-src están activados y actualizados.
+
+build-dep-selected = Instalando dependencias de compilación de { $package } ({ $version })
+
+build-dep-unsatisfied = No se pueden satisfacer las dependencias de compilación solicitadas

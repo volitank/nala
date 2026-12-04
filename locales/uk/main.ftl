@@ -519,3 +519,9 @@ summary-held-assume-yes = З параметром --assume-yes утримува�
 autoremove-assume-yes = Автоматичне видалення з параметром --assume-yes пропущено. Щоб увімкнути його, використайте --autoremove.
 
 download-no-space = Недостатньо вільного місця в { $path }: потрібно { $required }, доступно { $available }.
+
+build-dep-source-missing = Не знайдено пакунок джерельного коду { $package }. Перевірте, чи ввімкнено й оновлено сховища deb-src.
+
+build-dep-selected = Встановлення залежностей збирання для { $package } ({ $version })
+
+build-dep-unsatisfied = Не вдалося задовольнити запитані залежності збирання

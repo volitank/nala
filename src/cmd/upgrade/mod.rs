@@ -31,7 +31,7 @@ pub async fn upgrade(config: &Config, upgrade_type: Upgrade) -> Result<()> {
 		bail!(err);
 	}
 
-	crate::summary::commit_with_display_rows(cache, config, &protected, |changed| {
+	crate::summary::commit_with_display_rows(cache, config, &protected, &[], |changed| {
 		held::transitions(held_snapshots, changed, &protected)
 	})
 	.await

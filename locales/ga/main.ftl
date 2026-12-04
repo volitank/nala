@@ -543,3 +543,9 @@ progress-idle = díomhaoin
 progress-more-mirrors = +{ $mirrors } scáthán eile · { $connections } nasc gníomhach
 
 config-parse = Theip ar pharsáil { $path }. Ní dhéanfaidh Nala neamhaird de chomhad cumraíochta atá ann cheana. Má tharla sé seo tar éis nuashonrú pacáiste, cuir é i gcomparáid le { $path }.dpkg-dist
+
+build-dep-source-missing = Níor aimsíodh an pacáiste foinse { $package }. Seiceáil go bhfuil na stórtha deb-src cumasaithe agus cothrom le dáta.
+
+build-dep-selected = Spleáchais tógála á suiteáil le haghaidh { $package } ({ $version })
+
+build-dep-unsatisfied = Ní féidir na spleáchais tógála iarrtha a shásamh

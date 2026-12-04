@@ -15,12 +15,17 @@ pub type PackageKey = (String, String);
 
 pub fn cache_with_policy(local_files: &[&str]) -> Result<Cache> {
 	let cache = Cache::new(local_files)?;
+	validate_policy(&cache)?;
+	Ok(cache)
+}
+
+pub fn validate_policy(cache: &Cache) -> Result<()> {
 	// Reject APT policy errors before accessing a failed depcache.
 	cache.depcache();
 	if pending_error() {
 		bail!(AptErrors::new());
 	}
-	Ok(cache)
+	Ok(())
 }
 
 pub fn package_key(pkg: &Package<'_>) -> PackageKey {
@@ -288,7 +293,7 @@ impl NalaCache for Cache {
 		#[allow(clippy::mutable_key_type)]
 		let mut set = HashSet::new();
 		debug!("Auto Remover:");
-		let _action_group = unsafe { self.depcache().action_group() };
+		let _action_group = self.depcache().action_group_guard();
 		for pkg in self.iter() {
 			if protected.contains(&package_key(&pkg)) {
 				pkg.mark_keep();

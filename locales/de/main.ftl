@@ -596,3 +596,9 @@ upgrade-reason-upgrade = Aktualisierung
 upgrade-reason-auto-remove = automatisches Entfernen
 
 upgrade-config-missing = Kein Konfigurationsbaum!
+
+build-dep-source-missing = Quellpaket { $package } wurde nicht gefunden. Prüfen Sie, ob deb-src-Paketquellen aktiviert und aktuell sind.
+
+build-dep-selected = Build-Abhängigkeiten für { $package } ({ $version }) werden installiert
+
+build-dep-unsatisfied = Die angeforderten Build-Abhängigkeiten können nicht erfüllt werden

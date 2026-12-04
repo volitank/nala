@@ -5,7 +5,7 @@ use clap_complete::engine::ArgValueCompleter;
 
 use super::completion::{
 	history_id_completion, installed_package_completion, package_completion,
-	package_file_completion,
+	package_file_completion, source_file_completion,
 };
 use super::flags::{AutoRemoveFlags, FixBrokenFlags, InfoFlags, InstallFlags, TransactionFlags};
 
@@ -30,6 +30,8 @@ pub enum Commands {
 	#[clap(name = "safe-upgrade")]
 	SafeUpgrade(Upgrade),
 	Install(Install),
+	#[clap(name = "build-dep")]
+	BuildDep(BuildDep),
 	#[clap(alias = "uninstall")]
 	Remove(Remove),
 	/// Remove packages and their configuration files.
@@ -317,6 +319,42 @@ pub struct Install {
 
 	#[clap(flatten)]
 	pub recommends: InstallFlags,
+
+	#[clap(flatten)]
+	pub auto_remove: AutoRemoveFlags,
+}
+
+/// Install the build dependencies of source packages or local source trees.
+#[derive(Args, Debug)]
+pub struct BuildDep {
+	/// Source/binary package names, .dsc files or directories containing
+	/// debian/control
+	#[clap(required = true, add = ArgValueCompleter::new(source_file_completion))]
+	pub pkg_names: Vec<String>,
+
+	/// Exclude architecture-independent build dependencies
+	#[clap(long, conflicts_with = "indep_only")]
+	pub arch_only: bool,
+
+	/// Exclude architecture-specific build dependencies
+	#[clap(long, conflicts_with = "arch_only")]
+	pub indep_only: bool,
+
+	/// Host architecture for cross-building (requires configured binary
+	/// repositories)
+	#[clap(short = 'a', long)]
+	pub host_architecture: Option<String>,
+
+	/// Active build profiles, separated by commas
+	#[clap(short = 'P', long, value_delimiter = ',')]
+	pub build_profiles: Vec<String>,
+
+	/// Only match source package names
+	#[clap(long)]
+	pub only_source: bool,
+
+	#[clap(flatten)]
+	pub transaction: TransactionFlags,
 
 	#[clap(flatten)]
 	pub auto_remove: AutoRemoveFlags,

@@ -604,3 +604,9 @@ upgrade-reason-upgrade = aktualizacja
 upgrade-reason-auto-remove = automatyczne usunięcie
 
 upgrade-config-missing = Brak drzewa konfiguracji!
+
+build-dep-source-missing = Nie znaleziono pakietu źródłowego { $package }. Sprawdź, czy repozytoria deb-src są włączone i aktualne.
+
+build-dep-selected = Instalowanie zależności budowania pakietu { $package } ({ $version })
+
+build-dep-unsatisfied = Nie można spełnić żądanych zależności budowania

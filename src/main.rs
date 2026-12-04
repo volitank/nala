@@ -111,6 +111,7 @@ async fn main_nala(args: ArgMatches, derived: NalaParser, config: &mut Config) -
 				mark_cli_pkgs(config, operation).await?;
 			}
 		},
+		Commands::BuildDep(args) => cmd::build_dep(config, &args).await?,
 		Commands::Remove(_) | Commands::Purge(_) => {
 			mark_cli_pkgs(config, Operation::Remove).await?
 		},

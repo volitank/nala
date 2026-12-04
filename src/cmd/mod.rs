@@ -9,7 +9,9 @@ macro_rules! define_modules {
 
 define_modules!(show, policy, update, upgrade, history, fetch, clean, list);
 
+mod build_dep;
 pub mod install;
+pub use build_dep::build_dep;
 mod setup;
 pub mod traits;
 

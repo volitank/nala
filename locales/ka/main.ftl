@@ -543,3 +543,9 @@ progress-idle = უმოქმედო
 progress-more-mirrors = კიდევ +{ $mirrors } სარკე · { $connections } აქტიური კავშირი
 
 config-parse = { $path }-ის დამუშავება ვერ მოხერხდა. Nala არსებული კონფიგურაციის ფაილს არ უგულებელყოფს. თუ ეს პაკეტის განახლების შემდეგ მოხდა, შეადარეთ ის { $path }.dpkg-dist ფაილს
+
+build-dep-source-missing = საწყისი პაკეტი { $package } ვერ მოიძებნა. შეამოწმეთ, რომ deb-src საცავები ჩართული და განახლებულია.
+
+build-dep-selected = { $package } ({ $version }) პაკეტის აგების დამოკიდებულებების დაყენება
+
+build-dep-unsatisfied = მოთხოვნილი აგების დამოკიდებულებების დაკმაყოფილება შეუძლებელია

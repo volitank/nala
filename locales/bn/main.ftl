@@ -592,3 +592,9 @@ upgrade-reason-auto-remove = স্বয়ংক্রিয় অপসা�
 upgrade-config-missing = কনফিগারেশন ট্রি নেই!
 
 install-downloaded = ডাউনলোড করা হয়েছে: { $path }
+
+build-dep-source-missing = উৎস প্যাকেজ { $package } খুঁজে পাওয়া যায়নি। deb-src সংগ্রহস্থল সক্রিয় ও হালনাগাদ আছে কিনা দেখুন।
+
+build-dep-selected = { $package } ({ $version })-এর বিল্ড নির্ভরতা ইনস্টল করা হচ্ছে
+
+build-dep-unsatisfied = অনুরোধ করা বিল্ড নির্ভরতা পূরণ করা যায়নি

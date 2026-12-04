@@ -546,3 +546,9 @@ progress-idle = ocioso
 progress-more-mirrors = +{ $mirrors } espelhos adicionais · { $connections } conexões ativas
 
 config-parse = Falha ao interpretar { $path }. O Nala não ignorará um arquivo de configuração existente. Se isso ocorreu após a atualização de um pacote, compare-o com { $path }.dpkg-dist
+
+build-dep-source-missing = O pacote fonte { $package } não foi encontrado. Verifique se os repositórios deb-src estão ativados e atualizados.
+
+build-dep-selected = Instalando dependências de compilação de { $package } ({ $version })
+
+build-dep-unsatisfied = Não foi possível satisfazer as dependências de compilação solicitadas

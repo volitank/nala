@@ -43,6 +43,16 @@ pub fn package_file_completion(current: &OsStr) -> Vec<CompletionCandidate> {
 	candidates
 }
 
+pub fn source_file_completion(current: &OsStr) -> Vec<CompletionCandidate> {
+	let mut candidates = package_completion(current);
+	candidates.extend(
+		PathCompleter::any()
+			.filter(|path| path.is_dir() || path.extension().is_some_and(|ext| ext == "dsc"))
+			.complete(current),
+	);
+	candidates
+}
+
 pub fn installed_package_completion(current: &OsStr) -> Vec<CompletionCandidate> {
 	let Some((current, cache)) = current_cache(current) else {
 		return Vec::new();

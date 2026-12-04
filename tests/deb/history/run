@@ -275,6 +275,38 @@ python3 tests/deb/history/verify.py "${history_dir}" \
 echo "PASS: retained conffile survives upgrade while legacy history imports."
 
 dpkg --purge "${package}" >/dev/null
+history_dir="${work_dir}/build-dep/history"
+mkdir -p "${history_dir}"
+build_source="${work_dir}/build-dep.dsc"
+printf 'Source: nala-build-dep-test\nVersion: 1\nBuild-Depends: %s (>= 2.0)\n\n' "${package}" >"${build_source}"
+nala build-dep --no-update --download-only "${build_source}" >/dev/null
+! dpkg-query -W "${package}" >/dev/null 2>&1
+[[ "$(history_entry_count)" == 0 ]]
+nala build-dep --no-update "${build_source}" >/dev/null
+[[ "$(dpkg-query -W -f='${Version}' "${package}")" == 2.0 ]]
+apt-mark showmanual | grep -Fxq "${package}"
+python3 - "${history_dir}" <<'PY'
+import json, pathlib, shlex, sys
+entries = [json.loads(path.read_text()) for path in pathlib.Path(sys.argv[1]).glob('[0-9]*.json')]
+assert len(entries) == 1, entries
+entry, = entries
+assert 'build-dep' in shlex.split(entry['command']), entry
+assert [package['name'] for package in entry['packages']] == ['nala-history-test'], entry
+PY
+apt-mark auto "${package}" >/dev/null
+nala build-dep --no-update --assume-no "${build_source}" >/dev/null
+apt-mark showauto | grep -Fxq "${package}"
+nala build-dep --no-update --download-only "${build_source}" >/dev/null
+apt-mark showauto | grep -Fxq "${package}"
+nala build-dep --no-update "${build_source}" >/dev/null
+apt-mark showmanual | grep -Fxq "${package}"
+[[ "$(history_entry_count)" == 1 ]]
+dpkg --purge "${package}" >/dev/null
+nala -o APT::Get::Build-Dep-Automatic=true build-dep --no-update "${build_source}" >/dev/null
+apt-mark showauto | grep -Fxq "${package}"
+dpkg --purge "${package}" >/dev/null
+echo "PASS: build-dep installs through normal history, preserves download/assume-no state, saves manual flags and honors automatic mode."
+
 history_dir="${work_dir}/conversion-failure/history"
 legacy_path="${history_dir}.json"
 mkdir -p "${history_dir}"

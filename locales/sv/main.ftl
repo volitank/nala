@@ -596,3 +596,9 @@ upgrade-reason-upgrade = uppgradering
 upgrade-reason-auto-remove = automatisk borttagning
 
 upgrade-config-missing = Inget konfigurationsträd!
+
+build-dep-source-missing = Källpaketet { $package } hittades inte. Kontrollera att deb-src-förråden är aktiverade och uppdaterade.
+
+build-dep-selected = Installerar byggberoenden för { $package } ({ $version })
+
+build-dep-unsatisfied = De begärda byggberoendena kan inte uppfyllas

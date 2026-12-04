@@ -596,3 +596,9 @@ upgrade-reason-upgrade = mise à niveau
 upgrade-reason-auto-remove = suppression automatique
 
 upgrade-config-missing = Aucun arbre de configuration !
+
+build-dep-source-missing = Paquet source { $package } introuvable. Vérifiez que les dépôts deb-src sont activés et à jour.
+
+build-dep-selected = Installation des dépendances de compilation de { $package } ({ $version })
+
+build-dep-unsatisfied = Impossible de satisfaire les dépendances de compilation demandées

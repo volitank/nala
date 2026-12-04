@@ -261,13 +261,14 @@ fn check_unattended_safety(config: &Config, pkgs: &[Package<'_>]) -> Result<()> 
 }
 
 pub async fn commit(cache: Cache, config: &Config) -> Result<()> {
-	commit_with_display_rows(cache, config, &HashSet::new(), |_| Vec::new()).await
+	commit_with_display_rows(cache, config, &HashSet::new(), &[], |_| Vec::new()).await
 }
 
 pub(crate) async fn commit_with_display_rows(
 	cache: Cache,
 	config: &Config,
 	protected: &HashSet<PackageKey>,
+	transient_packages: &[String],
 	display_rows: impl FnOnce(&HashSet<PackageKey>) -> Vec<PackageTransition>,
 ) -> Result<()> {
 	let purge = config.get_bool("purge", false);
@@ -289,6 +290,13 @@ pub(crate) async fn commit_with_display_rows(
 	} else {
 		HashSet::new()
 	};
+	// Keep build-dependency roots alive for autoremove, but out of the real
+	// transaction.
+	for name in transient_packages {
+		if let Some(package) = cache.get(name) {
+			package.mark_delete(false);
+		}
+	}
 
 	let (pkgs, mut pkg_set) = cache.sort_changes(auto)?;
 	add_display_rows(&mut pkg_set, &pkgs, display_rows);
@@ -297,6 +305,12 @@ pub(crate) async fn commit_with_display_rows(
 	check_unattended_safety(config, &pkgs)?;
 
 	if pkgs.is_empty() {
+		if !transient_packages.is_empty()
+			&& !config.get_bool(keys::ASSUME_NO, false)
+			&& !config.get_bool("download_only", false)
+		{
+			cache.depcache().write_state_file()?;
+		}
 		if pkg_set.is_empty() {
 			println!("{}", t!("summary-nothing"));
 		} else {

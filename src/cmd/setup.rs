@@ -32,6 +32,16 @@ impl CommandSetup {
 				(Resolve, automatic)
 			},
 			Commands::Upgrade(_) => (Resolve, automatic),
+			Commands::BuildDep(args) => {
+				// Keep automatic build dependencies unless removal was
+				// explicitly requested.
+				config.set_bool(
+					keys::AUTO_REMOVE,
+					args.auto_remove.auto_remove
+						|| config.apt.bool("APT::Get::AutomaticRemove", false),
+				);
+				(Resolve, requested)
+			},
 			Commands::Purge(_) => {
 				config.set_bool(keys::PURGE, true);
 				(Resolve, requested)
@@ -116,6 +126,7 @@ mod tests {
 			&["nala", "full-upgrade"][..],
 			&["nala", "safe-upgrade"][..],
 			&["nala", "install", "demo"][..],
+			&["nala", "build-dep", "demo"][..],
 			&["nala", "remove", "demo"][..],
 			&["nala", "purge", "demo"][..],
 			&["nala", "autoremove"][..],

@@ -271,3 +271,5 @@ done
 grep -Fq 'recommends-or-bad is not installed' "${info_dir}/upgrade-skipped.log"
 grep -Fq 'Nothing to do.' "${info_dir}/upgrade-skipped.log"
 echo "PASS: only-upgrade matches APT for installed, versioned and virtual targets, skips absent requests and allows new dependencies."
+
+python3 tests/deb/build-dep.py "${nala_bin}"

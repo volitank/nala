@@ -79,7 +79,7 @@ impl<'a> Selection<'a> {
 		only_upgrade: bool,
 	) -> Result<()> {
 		self.check_not_found()?;
-		let _action_group = unsafe { cache.depcache().action_group() };
+		let _action_group = cache.depcache().action_group_guard();
 		let mut merged = BTreeMap::<(String, String), ResolvedPkg<'a>>::new();
 
 		for item in self.resolved {

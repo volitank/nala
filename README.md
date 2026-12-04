@@ -45,12 +45,26 @@ nala update
 nala upgrade
 nala install ripgrep
 nala install --only-upgrade ripgrep
+nala build-dep nala
 nala remove ripgrep
 nala autoremove
 ```
 
 `install --only-upgrade` skips requested packages that are not installed. New
 dependencies required by an upgrade can still be installed.
+
+`build-dep` accepts source or binary package names, `src:source-name`, explicit
+versions (`source-name=version`), releases (`source-name/suite`), local `.dsc`
+files and source directories containing `debian/control`. Repository lookups
+require enabled, updated `deb-src` entries. `-t` selects the target release;
+`--arch-only`, `--indep-only`, `-P profile1,profile2` and `-a host-architecture`
+use APT's build-dependency policy. Cross-building requires binary repositories
+for that architecture. Build dependencies are manual by default; set
+`APT::Get::Build-Dep-Automatic=true` to mark new ones automatic.
+
+Unlike other interactive transactions, `build-dep` only removes unused packages
+when explicitly requested with `--autoremove` or APT's `AutomaticRemove` option.
+Recommended packages are excluded, matching `apt-get build-dep`.
 
 Package inspection:
 
