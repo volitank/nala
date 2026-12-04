@@ -1,3 +1,10 @@
+nala (0.18.4) unstable; urgency=medium
+
+  * Load extensionless APT authentication files in auth.conf.d, including
+    credentials used by Ubuntu Pro.
+
+ -- Blake Lee <blake@volian.org>  Thu, 03 Dec 2026 23:39:18 -0600
+
 nala (0.18.3) unstable; urgency=medium
 
   * Follow the installed APT frontend's solver default and preserve APT
