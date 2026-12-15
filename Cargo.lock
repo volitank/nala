@@ -1714,7 +1714,7 @@ dependencies = [
 
 [[package]]
 name = "nala"
-version = "0.18.4"
+version = "0.18.5"
 dependencies = [
  "anyhow",
  "ar",
@@ -2353,9 +2353,9 @@ checksum = "323c417e1d9665a65b263ec744ba09030cfb277e9daa0b018a4ab62e57bc8189"
 
 [[package]]
 name = "rust-apt"
-version = "0.11.3"
+version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f3baa272fd784ce1a791ea2ef2f599fca23fbbbced7782a05c6f5007431ec79"
+checksum = "b9c4ebd481de11cf6edd904bf48a5bd295274831fd782d7f656b07d7251d6d11"
 dependencies = [
  "cxx",
  "cxx-build",
