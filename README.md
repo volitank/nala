@@ -1,20 +1,19 @@
 # Nala
 
-Nala is a command-line front-end for `libapt-pkg`, currently being rewritten in
-Rust on top of [`rust-apt`](https://gitlab.com/volian/rust-apt).
+Nala is a command-line front end for APT written in Rust. It uses
+[`rust-apt`](https://gitlab.com/volian/rust-apt) to work directly with
+`libapt-pkg`.
 
-The goal is the same as the original Python project: keep APT's package
-semantics, but present package operations in a way that is easier to inspect
-before committing changes. The Rust version keeps that focus while adding a
-more structured command parser, typed configuration, JSON-friendly internal
-models, and terminal UI paths for high-information workflows.
+Before you confirm a transaction, Nala groups packages by action so you can
+see what it will install, upgrade, or remove. It downloads packages in
+parallel and keeps a transaction history you can review with `nala history`.
 
-## Status
+## Upgrading from Python Nala
 
-This repository is in transition from the original Python implementation to the
-Rust implementation. The active application code lives under `src/`. Python-era
-source, Poetry metadata, translation files, RST docs, and screenshots are
-archived under `legacy/python`.
+Nala 0.18.0 replaced the Python implementation with Rust in Debian Sid.
+If you kept a customized `/etc/nala/nala.conf`, follow the
+[migration instructions](debian/NEWS) before running Nala. Nala reads
+your existing transaction history automatically.
 
 ## Features
 
@@ -138,6 +137,9 @@ replacing local changes. If the old file is kept, compare it with
 `/etc/nala/nala.conf.dpkg-dist`; Nala rejects retired and unknown fields.
 
 ## Development
+
+The Rust source lives in [`src/`](src/). The original Python source,
+documentation, and screenshots are archived in [`legacy/python/`](legacy/python/).
 
 Install system requirements first:
 
