@@ -12,6 +12,7 @@ setup-dev:
     @echo Setting up toolchains
     @rustup toolchain install nightly
     @rustup toolchain install stable
+    @cargo install cargo-audit --locked
 
     @echo Installing nightly \`rustfmt\`
     @rustup toolchain install nightly --component rustfmt
@@ -21,6 +22,7 @@ setup-dev:
 
 # Run checks
 check: spellcheck clippy
+    @cargo audit
     @cargo +nightly fmt --check
     @echo Checks were successful!
 

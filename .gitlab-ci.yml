@@ -1,5 +1,6 @@
 stages:
   - images
+  - audit
   - build
   - release
 variables:
@@ -26,6 +27,14 @@ ci-dependency-image:
     - "${RUNNER_ARCH}"
   script:
     - scripts/ci-image "$CI_IMAGE_TARGET"
+
+cargo-audit:
+  stage: audit
+  image: "$CI_REGISTRY_IMAGE/ci/sid-amd64:$CI_PIPELINE_ID"
+  tags:
+    - amd64
+  script:
+    - cargo audit
 
 .package-job:
   stage: build

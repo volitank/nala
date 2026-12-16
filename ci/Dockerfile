@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 COPY debian/control /tmp/nala/debian/control
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends \
-		ca-certificates curl dpkg-dev eatmydata lintian locales tmux whiptail \
+		ca-certificates cargo-audit curl dpkg-dev eatmydata lintian locales tmux whiptail \
 	&& cd /tmp/nala \
 	&& eatmydata apt-get build-dep -y --no-install-recommends . \
 	&& printf 'de_DE.UTF-8 UTF-8\nen_US.UTF-8 UTF-8\n' > /etc/locale.gen \

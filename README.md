@@ -162,8 +162,10 @@ just fmt
 just check
 ```
 
-`just check` runs spellcheck, clippy, and nightly rustfmt checking. The
-formatter target expects a nightly toolchain with `rustfmt` installed.
+`just check` runs spellcheck, Clippy, `cargo audit`, and nightly rustfmt.
+Install the audit tool with `cargo install cargo-audit --locked` or use
+`just setup-dev`. CI audits the committed `Cargo.lock` before building packages.
+Ubuntu builds use that lockfile. Debian builds resolve crates from Sid.
 
 ## Generated Files
 
