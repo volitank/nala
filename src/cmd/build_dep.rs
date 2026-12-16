@@ -25,7 +25,7 @@ fn select_source(
 		(request_name, config.apt.find("APT::Default-Release", "")),
 		|(name, release)| (name, release.to_string()),
 	);
-	let (name, requested_version) = name.split_once('=').map_or((name, ""), |pair| pair);
+	let (name, requested_version) = name.split_once('=').unwrap_or((name, ""));
 	ensure!(!name.is_empty(), "Invalid source package: {request}");
 	ensure!(
 		!name.contains(':') || cache.get(name).is_some(),
@@ -74,7 +74,7 @@ fn select_source(
 	records.restart();
 	let mut selected: Option<SourceRecord> = None;
 	while let Some(record) =
-		records.try_lookup(source_name.clone(), only_source || source_name != name)?
+		records.lookup(source_name.clone(), only_source || source_name != name)?
 	{
 		debug!(
 			"Source match: {request}: {} {} against {source_name} {source_version}",
@@ -198,10 +198,12 @@ pub async fn build_dep(config: &mut Config, args: &BuildDep) -> Result<()> {
 				} else {
 					select_source(&cache, config, request, arch_only)?
 				};
-				info!(
-					"{}",
-					t!("build-dep-selected", "package" => &record.package, "version" => &record.version)
-				);
+				let package = if record.version.is_empty() {
+					record.package
+				} else {
+					format!("{} ({})", record.package, record.version)
+				};
+				info!("{}", t!("build-dep-selected", "package" => &package));
 				let name = format!("nala-builddeps-{index}");
 				ensure!(
 					cache.get(&name).is_none(),

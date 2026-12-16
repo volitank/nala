@@ -546,6 +546,6 @@ config-parse = { $path }-ის დამუშავება ვერ მო�
 
 build-dep-source-missing = საწყისი პაკეტი { $package } ვერ მოიძებნა. შეამოწმეთ, რომ deb-src საცავები ჩართული და განახლებულია.
 
-build-dep-selected = { $package } ({ $version }) პაკეტის აგების დამოკიდებულებების დაყენება
+build-dep-selected = { $package } პაკეტის აგების დამოკიდებულებების დაყენება
 
 build-dep-unsatisfied = მოთხოვნილი აგების დამოკიდებულებების დაკმაყოფილება შეუძლებელია

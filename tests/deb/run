@@ -232,12 +232,18 @@ for command in ("install", "show", "info"):
         ).splitlines()
         assert expected in matches, (command, prefix, matches)
         assert not any(name.endswith(".txt") for name in matches), matches
+(pathlib.Path(root) / "local source.dsc").touch()
+for prefix, expected in (("./local", "./local source.dsc"), ("./rep", "./repo/"), ("dpk", "dpkg")):
+    matches = subprocess.check_output(
+        [binary, "--", "nala", "build-dep", prefix], cwd=root, env=env, text=True
+    ).splitlines()
+    assert expected in matches and not any(name.endswith(".deb") for name in matches), matches
 for command in ("list", "search", "policy", "download"):
     assert not subprocess.check_output(
         [binary, "--", "nala", command, "./local"], cwd=root, env=env
     ), command
 PY
-echo "PASS: install/show/info complete package names, local DEBs and directories."
+echo "PASS: install/show/info/build-dep complete package names, matching files and directories."
 
 upgrade_status="${info_dir}/status"
 dpkg-deb --field "${local_deb}" >"${upgrade_status}"

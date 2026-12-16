@@ -549,6 +549,6 @@ config-parse = Falha ao interpretar { $path }. O Nala não ignorará um arquivo 
 
 build-dep-source-missing = O pacote fonte { $package } não foi encontrado. Verifique se os repositórios deb-src estão ativados e atualizados.
 
-build-dep-selected = Instalando dependências de compilação de { $package } ({ $version })
+build-dep-selected = Instalando dependências de compilação de { $package }
 
 build-dep-unsatisfied = Não foi possível satisfazer as dependências de compilação solicitadas

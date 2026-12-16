@@ -522,6 +522,6 @@ download-no-space = Недостатньо вільного місця в { $pat
 
 build-dep-source-missing = Не знайдено пакунок джерельного коду { $package }. Перевірте, чи ввімкнено й оновлено сховища deb-src.
 
-build-dep-selected = Встановлення залежностей збирання для { $package } ({ $version })
+build-dep-selected = Встановлення залежностей збирання для { $package }
 
 build-dep-unsatisfied = Не вдалося задовольнити запитані залежності збирання

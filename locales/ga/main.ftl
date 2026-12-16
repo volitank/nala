@@ -546,6 +546,6 @@ config-parse = Theip ar pharsáil { $path }. Ní dhéanfaidh Nala neamhaird de c
 
 build-dep-source-missing = Níor aimsíodh an pacáiste foinse { $package }. Seiceáil go bhfuil na stórtha deb-src cumasaithe agus cothrom le dáta.
 
-build-dep-selected = Spleáchais tógála á suiteáil le haghaidh { $package } ({ $version })
+build-dep-selected = Spleáchais tógála á suiteáil le haghaidh { $package }
 
 build-dep-unsatisfied = Ní féidir na spleáchais tógála iarrtha a shásamh

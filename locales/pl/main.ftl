@@ -607,6 +607,6 @@ upgrade-config-missing = Brak drzewa konfiguracji!
 
 build-dep-source-missing = Nie znaleziono pakietu źródłowego { $package }. Sprawdź, czy repozytoria deb-src są włączone i aktualne.
 
-build-dep-selected = Instalowanie zależności budowania pakietu { $package } ({ $version })
+build-dep-selected = Instalowanie zależności budowania pakietu { $package }
 
 build-dep-unsatisfied = Nie można spełnić żądanych zależności budowania

@@ -33,24 +33,22 @@ pub fn package_completion(current: &OsStr) -> Vec<CompletionCandidate> {
 	names.into_iter().map(CompletionCandidate::new).collect()
 }
 
-pub fn package_file_completion(current: &OsStr) -> Vec<CompletionCandidate> {
+fn complete_package_or_file(current: &OsStr, extension: &'static str) -> Vec<CompletionCandidate> {
 	let mut candidates = package_completion(current);
 	candidates.extend(
 		PathCompleter::any()
-			.filter(|path| path.extension().is_some_and(|ext| ext == "deb"))
+			.filter(move |path| path.extension().is_some_and(|ext| ext == extension))
 			.complete(current),
 	);
 	candidates
 }
 
+pub fn package_file_completion(current: &OsStr) -> Vec<CompletionCandidate> {
+	complete_package_or_file(current, "deb")
+}
+
 pub fn source_file_completion(current: &OsStr) -> Vec<CompletionCandidate> {
-	let mut candidates = package_completion(current);
-	candidates.extend(
-		PathCompleter::any()
-			.filter(|path| path.is_dir() || path.extension().is_some_and(|ext| ext == "dsc"))
-			.complete(current),
-	);
-	candidates
+	complete_package_or_file(current, "dsc")
 }
 
 pub fn installed_package_completion(current: &OsStr) -> Vec<CompletionCandidate> {

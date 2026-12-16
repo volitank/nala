@@ -11,8 +11,13 @@ directories under `packages/` and are built into temporary `.deb` files.
   raw machine fields, unprivileged lookup and missing/corrupt archive errors.
   The only-upgrade cases compare installed, versioned and virtual targets with
   APT, skipping absent requests while allowing newly required dependencies.
+  The build-dep cases compare installs and removals with APT for source and
+  binary names, local source trees, and `.dsc` files. On APT 2.x the comparison
+  uses `apt-get --only-source` for Nala's `src:` prefix.
 - `history/run` exercises conversion, package lifecycle, replay, clearing, and
   failure handling against an offline APT repository and real dpkg state.
+  It also checks build-dep history and automatic/manual marks, including
+  `--assume-no` and `--download-only` runs.
 - `term/run` installs the whiptail fixture in tmux, resizes the terminal while
   the dialog is open, and verifies that output resumes at column zero.
 

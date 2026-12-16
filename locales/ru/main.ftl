@@ -601,6 +601,6 @@ upgrade-config-missing = Нет дерева конфигурации!
 
 build-dep-source-missing = Исходный пакет { $package } не найден. Проверьте, что репозитории deb-src включены и обновлены.
 
-build-dep-selected = Установка зависимостей сборки для { $package } ({ $version })
+build-dep-selected = Установка зависимостей сборки для { $package }
 
 build-dep-unsatisfied = Не удалось удовлетворить запрошенные зависимости сборки

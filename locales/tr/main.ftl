@@ -599,6 +599,6 @@ upgrade-config-missing = Yapılandırma ağacı yok!
 
 build-dep-source-missing = { $package } kaynak paketi bulunamadı. deb-src depolarının etkin ve güncel olduğunu kontrol edin.
 
-build-dep-selected = { $package } ({ $version }) için derleme bağımlılıkları kuruluyor
+build-dep-selected = { $package } için derleme bağımlılıkları kuruluyor
 
 build-dep-unsatisfied = İstenen derleme bağımlılıkları karşılanamıyor

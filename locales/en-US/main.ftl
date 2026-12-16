@@ -162,7 +162,7 @@ pkg-select = Selecting Package '{ $selected }' instead of '{ $requested }'
 
 pkg-fix-broken = Unable to correct broken packages
 build-dep-source-missing = Unable to find source package { $package }. Check that deb-src repositories are enabled and up to date.
-build-dep-selected = Installing build dependencies for { $package } ({ $version })
+build-dep-selected = Installing build dependencies for { $package }
 build-dep-unsatisfied = Unable to satisfy the requested build dependencies
 pkg-required = You must specify a package
 

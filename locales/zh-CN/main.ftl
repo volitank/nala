@@ -595,6 +595,6 @@ upgrade-config-missing = 没有配置树！
 
 build-dep-source-missing = 找不到源码包 { $package }。请检查 deb-src 软件源是否已启用并更新。
 
-build-dep-selected = 正在安装 { $package }（{ $version }）的构建依赖
+build-dep-selected = 正在安装 { $package }的构建依赖
 
 build-dep-unsatisfied = 无法满足请求的构建依赖

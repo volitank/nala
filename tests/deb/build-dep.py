@@ -96,7 +96,9 @@ with tempfile.TemporaryDirectory(prefix="nala-build-dep-") as temporary:
         tree = root / "tree"
         (tree / "debian").mkdir(parents=True)
         control = source.replace("Package: scope-source", "Source: scope-source", 1)
-        (tree / "debian/control").write_text(control + "Package: scope-output\nArchitecture: any\nDescription: fixture\n")
+        # Source trees normally carry the version in debian/changelog.
+        tree_control = control.replace("Version: 1\n", "")
+        (tree / "debian/control").write_text(tree_control + "Package: scope-output\nArchitecture: any\nDescription: fixture\n")
         dsc = root / "fixture.dsc"
         dsc.write_text(control)
         targets.extend([str(tree), str(dsc)])
@@ -105,19 +107,28 @@ with tempfile.TemporaryDirectory(prefix="nala-build-dep-") as temporary:
             requests.extend((target, flags) for target in ["scope-source/stable", "scope-source/next", "scope-output/stable", "scope-output=2"])
             requests.append(("scope-source", ["-t", "stable"]))
         for target, target_flags in requests:
-            apt = run(["apt-get", "-s", "build-dep", target, *(flag for flag in target_flags if flag != "--autoremove")], env)
+            apt_target = target
+            apt_flags = [flag for flag in target_flags if flag != "--autoremove"]
+            # APT 2.x needs --only-source for Nala's src: shorthand.
+            if apt_major < 3 and target.startswith("src:"):
+                apt_target = target.removeprefix("src:")
+                if "--only-source" not in apt_flags:
+                    apt_flags.append("--only-source")
+            apt = run(["apt-get", "-s", "build-dep", apt_target, *apt_flags], env)
             result = run([nala, "--no-tui", "--color", "never", "build-dep", "--no-update",
                           "--simple", "--assume-no", target, *target_flags], env)
             assert result.returncode == 1, (name, target, result.stdout)
             if apt.returncode:
-                assert "User refused confirmation" not in result.stdout, (name, result.stdout)
-                assert "Nothing to do." not in result.stdout, (name, result.stdout)
+                assert "User refused confirmation" not in result.stdout, (name, target, result.stdout, apt.stdout)
+                assert "Nothing to do." not in result.stdout, (name, target, result.stdout, apt.stdout)
                 continue
-            expected = set(re.findall(r"^Inst (\S+)", apt.stdout, re.M))
-            expected |= set(re.findall(r"^Remv (\S+)", apt.stdout, re.M))
+            if target == str(tree):
+                assert "Installing build dependencies for scope-source\n" in result.stdout, result.stdout
+            expected = set(re.findall(r"^(Inst|Remv) (\S+)", apt.stdout, re.M))
             actual = set()
             for heading, packages in re.findall(r"^(Install|Remove|Upgrade|Downgrade): \d+\n  ([^\n]+)", result.stdout, re.M):
-                actual.update(packages.split(", "))
+                action = "Remv" if heading == "Remove" else "Inst"
+                actual.update((action, package) for package in packages.split(", "))
             assert actual == expected, (name, target, expected, actual, result.stdout, apt.stdout)
             assert "User refused confirmation" in result.stdout, result.stdout
         print(f"PASS: build-dep {name}: APT plan, source/binary names, version, .dsc and source tree")
