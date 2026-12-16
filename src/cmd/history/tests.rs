@@ -11,14 +11,9 @@ use std::path::PathBuf;
 #[test]
 fn entry_records_requested_targets_and_status() {
 	let config = Config::default();
-	let entry = HistoryEntry::applied(
-		&config,
-		7,
-		"2026-04-11T00:00:00Z".to_string(),
-		"2026-04-11T00:01:00Z".to_string(),
-		vec![],
-	);
+	let entry = HistoryEntry::applied(&config, 7, time::OffsetDateTime::UNIX_EPOCH, vec![]).unwrap();
 
+	assert_eq!(entry.started_at, "1970-01-01T00:00:00Z");
 	assert_eq!(entry.schema_version, HISTORY_SCHEMA_VERSION);
 	assert_eq!(entry.id, 7);
 	assert_eq!(entry.status, HistoryStatus::Applied);

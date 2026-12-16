@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 
-use chrono::{DateTime, Local, Utc};
+use time::format_description::well_known::Rfc3339;
+use time::macros::format_description;
+use time::{OffsetDateTime, UtcOffset};
 
 use super::model::HistoryEntry;
 use crate::cmd::Operation;
@@ -12,14 +14,15 @@ use crate::{t, table};
 impl HistoryEntry {
 	/// Formats a stored UTC timestamp for local display, or returns the raw value.
 	pub(super) fn format_timestamp(timestamp: &str) -> String {
-		timestamp
-			.parse::<DateTime<Utc>>()
-			.map(|date| {
-				date.with_timezone(&Local)
-					.format("%Y-%m-%d %H:%M:%S %Z")
-					.to_string()
-			})
-			.unwrap_or_else(|_| timestamp.to_string())
+		let format = format_description!(
+			"[year]-[month]-[day] [hour]:[minute]:[second] \
+			 [offset_hour sign:mandatory]:[offset_minute]"
+		);
+		OffsetDateTime::parse(timestamp, &Rfc3339)
+			.ok()
+			.and_then(|date| date.checked_to_offset(UtcOffset::local_offset_at(date).ok()?))
+			.and_then(|date| date.format(format).ok())
+			.unwrap_or_else(|| timestamp.to_string())
 	}
 
 	/// Builds the plain history list table from stored entries.

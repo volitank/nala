@@ -1,9 +1,9 @@
 use std::collections::{HashMap, HashSet};
 
 use anyhow::{Result, bail};
-use chrono::Utc;
 use rust_apt::util::DiskSpace;
 use rust_apt::{Cache, Package, PkgSelectedState};
+use time::OffsetDateTime;
 
 use crate::cmd::{self, HistoryEntry, apt_hook_with_pkgs, run_scripts};
 use crate::config::{Config, Paths, Theme, color, keys};
@@ -343,7 +343,7 @@ pub(crate) async fn commit_with_display_rows(
 		return Ok(());
 	};
 
-	let started_at = Utc::now().to_rfc3339();
+	let started_at = OffsetDateTime::now_utc();
 
 	// Only download if needed
 	// Downloader will error if empty download
@@ -375,14 +375,8 @@ pub(crate) async fn commit_with_display_rows(
 		if history_packages.is_empty() {
 			Ok(())
 		} else {
-			HistoryEntry::applied(
-				config,
-				history_id,
-				started_at,
-				Utc::now().to_rfc3339(),
-				history_packages,
-			)
-			.write_to_file(config)
+			HistoryEntry::applied(config, history_id, started_at, history_packages)
+				.and_then(|entry| entry.write_to_file(config))
 		}
 	} else {
 		Ok(())

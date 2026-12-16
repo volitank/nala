@@ -1,4 +1,6 @@
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
+use time::format_description::well_known::Rfc3339;
 
 use crate::cli::HistorySelector;
 use crate::config::Config;
@@ -44,16 +46,15 @@ impl HistoryEntry {
 	pub fn applied(
 		config: &Config,
 		id: u32,
-		started_at: String,
-		finished_at: String,
+		started_at: OffsetDateTime,
 		packages: Vec<PackageTransition>,
-	) -> Self {
+	) -> anyhow::Result<Self> {
 		let (uid, username) = util::get_user();
-		Self {
+		Ok(Self {
 			schema_version: HISTORY_SCHEMA_VERSION,
 			id,
-			started_at,
-			finished_at,
+			started_at: started_at.format(&Rfc3339)?,
+			finished_at: OffsetDateTime::now_utc().format(&Rfc3339)?,
 			status: HistoryStatus::Applied,
 			requested_by: format!("{username} ({uid})"),
 			command: std::env::args().skip(1).collect::<Vec<String>>().join(" "),
@@ -62,7 +63,7 @@ impl HistoryEntry {
 				.cloned()
 				.unwrap_or_default(),
 			packages,
-		}
+		})
 	}
 
 	/// Returns the package rows that changed system state.
